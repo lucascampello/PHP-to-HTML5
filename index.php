@@ -1,9 +1,13 @@
 <?php
 
 require 'vendor/autoload.php';
+
+use App\Classes\HTML\CSS;
+use App\Classes\HTML\Images;
 use App\Classes\Pagina;
 
-$objPage = new Pagina();
+$objPagina = new Pagina();
 
-$objPage->body->classe('container');
-echo $objPage;
+$objPagina->head->append(new CSS('resources/css/main.css'));
+$objPagina->body->append(new Images('resources/images/logo.png', 'Logo da Empresa'));
+echo $objPagina;
