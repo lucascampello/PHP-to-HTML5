@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Classes\HTML;
 
 abstract class Tag
@@ -7,39 +6,37 @@ abstract class Tag
     private array $atributos;
     private array $textos;
     protected array $classes;
-    public function __construct(protected string $tag, protected bool $fechamento = false)
-    {
+    public function __construct(protected string $tag, protected bool $fechamento = false) {
         $this->classes = [];
     }
 
-    public function atributo(string $atributo, string $valor): void
-    {
+    public function atributo(string $atributo, string $valor): self {
         $this->atributos[$atributo] = $valor;
+        return $this;
     }
 
-    public function classe(string $classe): void
-    {
+    public function classe(string $classe): self {
         $this->classes[] = $classe;
+        return $this;
     }
 
-    public function texto(string $texto): void
-    {
+    public function texto(string $texto): self {
         if(!$this->fechamento) {
             throw new \Exception("Não é possível adicionar texto a uma tag sem fechamento.");
         }
         $this->textos[] = $texto;
+        return $this;
     }
 
-    public function append(Tag $tag): void
-    {
+    public function append(Tag $tag): self {
         if(!$this->fechamento) {
             throw new \Exception("Não é possível adicionar uma tag a uma tag sem fechamento.");
         }
         $this->textos[] = $tag;
+        return $this;
     }
 
-    public function __toString(): string
-    {
+    public function __toString(): string {
         $tag = '<' . $this->tag;
         if(!empty($this->atributos)) {
             foreach ($this->atributos as $atributo => $valor) {
@@ -66,10 +63,8 @@ abstract class Tag
         return $tag;
     }
 
-    public function id(string $id): void
-    {
+    public function id(string $id): self {
         $this->atributo('id', $id);
+        return $this;
     }
-
-
 }

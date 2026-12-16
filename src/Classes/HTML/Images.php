@@ -1,12 +1,11 @@
 <?php
-
 namespace App\Classes\HTML;
 
+use App\Classes\Utils\Arquivo;
+
 class Images extends Tag {
-    public function __construct(private string $arquivo, private string $alt = '') {
-        if(!file_exists($arquivo)) {
-            throw new \Exception("Arquivo de Imagen não encontrado: $arquivo");
-        }
+    private function __construct(private string $arquivo, private string $alt = '') {
+        Arquivo::existe($arquivo);
         parent::__construct('img', false);
     }
 
@@ -17,5 +16,9 @@ class Images extends Tag {
         }
          $tag .= ' />';
         return $tag;
+    }
+
+    public static function importar(string $arquivo, string $alt = ''): self {
+        return new self($arquivo, $alt);
     }
 }

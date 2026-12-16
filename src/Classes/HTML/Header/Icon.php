@@ -1,0 +1,18 @@
+<?php
+namespace App\Classes\HTML\Header;
+
+use App\Classes\HTML\Tag;
+use App\Classes\Utils\Arquivo;
+
+class Icon extends Tag
+{
+    use \App\Classes\Utils\TagImportavel;
+    public function __construct(private string $arquivo = '') {
+        Arquivo::existe($arquivo, "Arquivo CSS não encontrado: ");
+
+        parent::__construct('link', false);
+        $this->atributo('rel', 'icon');
+        $this->atributo('type', 'image/x-icon');
+        $this->atributo('href', $this->arquivo);
+    }
+}
