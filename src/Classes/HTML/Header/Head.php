@@ -3,10 +3,10 @@ namespace App\Classes\HTML\Header;
 
 use App\Classes\HTML\Tag;
 
-final class Header extends Tag
+final class Head extends Tag
 {
     public function __construct(string $titulo = '', string $icone = '') {
-        parent::__construct('header', true);
+        parent::__construct('head', true);
         if(!empty($titulo))
             $this->append(new Title($titulo));
 

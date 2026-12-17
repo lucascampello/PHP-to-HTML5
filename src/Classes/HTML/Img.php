@@ -3,7 +3,7 @@ namespace App\Classes\HTML;
 
 use App\Classes\Utils\Arquivo;
 
-class Images extends Tag {
+class Img extends Tag {
     private function __construct(private string $arquivo, private string $alt = '') {
         Arquivo::existe($arquivo);
         parent::__construct('img', false);
