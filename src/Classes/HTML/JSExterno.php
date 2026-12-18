@@ -2,8 +2,10 @@
 namespace App\Classes\HTML;
 
 use App\Classes\Utils\ArquivoExterno;
+use App\Classes\Utils\Importar;
 
 class JSExterno extends Tag{
+    use Importar;
 
     private function __construct(private string $url, string $integridade ) {
         ArquivoExterno::existe($url,"Arquivo JavaScript inacessível na URL: ");
@@ -13,9 +15,5 @@ class JSExterno extends Tag{
         $this->atributo('src', $this->url);
         $this->atributo('integrity', $integridade);
         $this->atributo('crossorigin', 'anonymous');
-    }
-
-    public static function importar(string $arquivo, string $integridade): self{       
-        return new self($arquivo, $integridade);
-    }
+    }   
 }

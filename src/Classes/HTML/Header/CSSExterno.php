@@ -3,8 +3,10 @@ namespace App\Classes\HTML\Header;
 
 use App\Classes\HTML\Tag;
 use App\Classes\Utils\ArquivoExterno;
+use App\Classes\Utils\Importar;
 
 class CSSExterno extends Tag{
+    use Importar;
     private function __construct(private string $arquivo, string $integridade) {
         ArquivoExterno::existe($arquivo,"Arquivo CSS inacessível na URL: ");
 
@@ -13,9 +15,5 @@ class CSSExterno extends Tag{
         $this->atributo('href', $this->arquivo);
         $this->atributo('integrity', $integridade);
         $this->atributo('crossorigin', 'anonymous');
-    }
-
-    public static function importar(string $arquivo, string $external): self{       
-        return new self($arquivo, $external);
-    }    
+    }     
 }

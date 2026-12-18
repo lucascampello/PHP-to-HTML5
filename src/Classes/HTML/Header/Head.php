@@ -2,9 +2,10 @@
 namespace App\Classes\HTML\Header;
 
 use App\Classes\HTML\Tag;
+use App\Classes\Utils\Importar;
 
-final class Head extends Tag
-{
+final class Head extends Tag {
+    use Importar;
     public function __construct(string $titulo = '', string $icone = '') {
         parent::__construct('head', true);
         if(!empty($titulo))
@@ -12,9 +13,5 @@ final class Head extends Tag
 
         if(!empty($icone))
             $this->append(new Icon($icone));
-    }
-
-    public static function importar(string $arquivo = ''): self {
-        return new self($arquivo);
-    }
+    }  
 }

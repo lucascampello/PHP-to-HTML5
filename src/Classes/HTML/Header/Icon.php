@@ -3,10 +3,11 @@ namespace App\Classes\HTML\Header;
 
 use App\Classes\HTML\Tag;
 use App\Classes\Utils\Arquivo;
+use App\Classes\Utils\Importar;
 
 class Icon extends Tag
 {
-    use \App\Classes\Utils\TagImportavel;
+    use Importar;
     public function __construct(private string $arquivo = '') {
         Arquivo::existe($arquivo, "Arquivo CSS não encontrado: ");
 

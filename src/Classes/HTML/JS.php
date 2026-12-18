@@ -2,9 +2,10 @@
 namespace App\Classes\HTML;
 
 use App\Classes\Utils\Arquivo;
+use App\Classes\Utils\Importar;
 
 class JS extends Tag{
-
+    use Importar;
     private function __construct(private string $arquivo = '') {
         Arquivo::existe($arquivo,"Arquivo JavaScript não encontrado: ");
         
