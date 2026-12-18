@@ -4,13 +4,14 @@ namespace App\Classes\HTML\Header;
 use App\Classes\HTML\Tag;
 use App\Classes\Utils\ArquivoExterno;
 use App\Classes\Utils\Importar;
+use App\Enums\TSF;
 
 class CSSExterno extends Tag{
     use Importar;
     private function __construct(private string $arquivo, string $integridade) {
         ArquivoExterno::existe($arquivo,"Arquivo CSS inacessível na URL: ");
 
-        parent::__construct('link', false);
+        parent::__construct(TSF::LINK);
         $this->atributo('rel', 'stylesheet');
         $this->atributo('href', $this->arquivo);
         $this->atributo('integrity', $integridade);
