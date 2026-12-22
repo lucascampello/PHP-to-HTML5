@@ -11,6 +11,10 @@ class Tag
     public function __construct(protected TCF|TSF $tag) {
     }
 
+    public static function create(TCF|TSF $tag) : static {
+        return new Tag($tag);
+    }
+
     public function atributo(string $atributo, string|bool $valor = true): static {
         $this->atributos[$atributo] = $valor;
         return $this;
