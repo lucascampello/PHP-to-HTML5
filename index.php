@@ -12,9 +12,7 @@ $objPagina = new Pagina("Teste de Título", "resources/imagens/logo.jpg");
 
 $objPagina->head->append(CSS::importar('resources/css/main.css'));
 $objPagina->head->append(CSSExterno::importar('https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css','sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ'));
-$div = Tag::create(TCF::DIV)->classe("col-12")->id("cabecalho")
-        ->append(Tag::create(TCF::P)
-                        ->classe('paragrafo')->append("Feliz Natal!"));
-$objPagina->body->append($div);
+$divGeral = Tag::create(TCF::DIV)->classe("container bg")->id("tela");
+$objPagina->body->append($divGeral);
 $objPagina->body->append(JSExterno::importar('https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js', 'sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+'));
 echo $objPagina;

@@ -15,7 +15,7 @@ class Pagina {
     public function __construct(private string $titutlo = '', private string $icone = '') {    
         $this->html = new HTML();
         $this->head = new Head($this->titutlo, $this->icone);
-        $this->body = Tag::create(TCF::BODY)->append(Tag::create(TSF::BR));
+        $this->body = Tag::create(TCF::BODY);
         $this->html->append($this->head);
         $this->html->append($this->body);
     }

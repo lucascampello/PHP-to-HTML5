@@ -21,7 +21,7 @@ class Tag
     }
 
     public function classe(string $classe): static {
-        return $this->atributo("classe", $classe);
+        return $this->atributo("class", $classe);
     }
 
     public function id(string $id): static {
