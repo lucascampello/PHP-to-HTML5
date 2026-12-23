@@ -56,8 +56,7 @@ class Tag
             }
             return ' '.implode(' ', $atributos);
         }
-        else
-            return '';
+        return '';
     }
 
     public function __toString(): string {
@@ -71,12 +70,10 @@ class Tag
         foreach ($this->filhos as $filho) {
             if($filho instanceof self) {
                 $conteudo .= $filho;
+                continue;
             }
-            else {
-                $conteudo .=  htmlspecialchars($filho, ENT_QUOTES, 'UTF-8');
-            }
+            $conteudo .=  htmlspecialchars($filho, ENT_QUOTES, 'UTF-8');
         }
-
         return "\n<{$this->tag->value}{$atributos}>{$conteudo}</{$this->tag->value}>\n";
     }
 }
