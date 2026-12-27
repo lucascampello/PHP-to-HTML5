@@ -67,11 +67,30 @@ Inclua o autoloader do Composer no seu script PHP:
 ```php
 <?php
 
-declare(strict_types=1);
-
 require_once __DIR__ . '/vendor/autoload.php';
 
-// Instancie as classes da biblioteca para compor e renderizar sua página HTML5
+use App\Classes\HTML\Header\CSS;
+use App\Classes\HTML\Header\CSSExterno;
+use App\Classes\HTML\JSExterno;
+use App\Classes\Pagina;
+use App\Classes\HTML\Tag;
+use App\Enums\TCF;
+
+// LOGO e ICONE
+$objPagina = new Pagina("Teste de Título", "resources/imagens/logo.jpg");
+
+// Uso de CSS Interno e Externo (com validação do link e integrity)
+$objPagina->head->append(CSS::importar('resources/css/main.css'));
+$objPagina->head->append(CSSExterno::importar('https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css','sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ'));
+
+// Criação de uma DIV Inicial
+$divGeral = Tag::create(TCF::DIV)->classe("container bg")->id("tela");
+
+// Adição a DIV no corpo da página 
+$objPagina->body->append($divGeral);
+
+// Adição de Javascript externo (com validação do link e integrity)
+$objPagina->body->append(JSExterno::importar('https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js', 'sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+'));```
 ```
 
 ## Contribuição
@@ -84,4 +103,4 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 ## Licença
 
-Consulte o arquivo `LICENSE` no repositório (caso ainda não tenha adicionado, recomenda-se incluir uma licença como MIT ou GPL-3.0).
+Este projeto utiliza a licença MIT, ficando livre o uso e modificação sem aviso prévio do autor.
